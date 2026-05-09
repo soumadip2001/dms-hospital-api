@@ -4,7 +4,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Request, Response, NextFunction } from 'express';
-import { Validate } from 'src/validation/validate';
+import { Validate } from '../validation/validate';
 
 @Injectable()
 export class AuthMiddleware implements NestMiddleware {

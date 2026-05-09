@@ -12,9 +12,9 @@ import {
 import { FilesService } from './files.service';
 import { CreateFileDto, GetFileDto } from './dto/create-file.dto';
 import { UpdateFileDto } from './dto/update-file.dto';
-import { AuthGuard } from 'src/guard/auth.guard';
+import { AuthGuard } from '../guard/auth.guard';
 import { ApiBearerAuth } from '@nestjs/swagger';
-import { CurrentUser } from 'src/decorator/user.decorator';
+import { CurrentUser } from '../decorator/user.decorator';
 import { mapFileEntityToResponse } from './mapper/file.mapper';
 
 @ApiBearerAuth()
@@ -52,10 +52,10 @@ export class FilesController {
   /*Get files list -folder specific where at first level i will create a folder with userid and
   unser that we will keep all files folders users specific
    */
-  @Get('/all')
-  getFile(@Query() query: GetFileDto) {
-    return this.filesService.getAllfiles(query);
-  }
+  // @Get('all')
+  // getFile(@Query() query: GetFileDto) {
+  //   return this.filesService.getAllfiles(query);
+  // }
 
   /*
   Add files to default files if folderid not provided 

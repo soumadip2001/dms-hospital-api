@@ -12,17 +12,24 @@ import {
 import { AuthService } from './auth.service';
 import { AuthDto } from './dto/create-auth.dto';
 import { UpdateAuthDto } from './dto/update-auth.dto';
-import { IsPublic } from 'src/decorator/ispublic.decorator';
+import { IsPublic } from '../decorator/ispublic.decorator';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @IsPublic()
+  @Post('register')
+  create(@Body() authDto: AuthDto, @Request() req: any) {
+    return this.authService.registerUser(authDto, req);
+  }
+
+  @IsPublic()
   @Post('login')
   login(@Body() authDto: AuthDto, @Request() req: any) {
     return this.authService.loginInfo(authDto, req);
   }
+
 
   @IsPublic()
   @Get()

@@ -9,13 +9,26 @@ export class AuthRepository {
     @InjectRepository(User)
     private userRepository: Repository<User>,
   ) {}
-  async insertIntoUsers() {}
+  async insertIntoUsers(email: string, phone:string, password:string, isactive:boolean) {
+    try {
+      const insertUser = await this.userRepository.insert({
+        email,
+        phone,
+        password_hash: password,
+        is_active: isactive,
+      });
+      return insertUser;
+    } catch (error) {
+      Logger.error('Error inserting user');
+      throw error;
+    }
+  }
 
   async getuserInfo(email: string) {
     try {
       const user = await this.userRepository.findOne({
         where: { email },
-        select: ['id', 'email', 'password', 'status'],
+        select: ['id', 'email', 'password_hash', 'is_active'],
       });
       // const query = `select * from users where email = ${email}`
       // const user = await this.userRepository.query(query);
@@ -29,7 +42,7 @@ export class AuthRepository {
     try {
       const user = await this.userRepository.findOne({
         where: { id },
-        select: ['id', 'email', 'status'],
+        select: ['id', 'email', 'is_active'],
       });
       return user;
     } catch (e) {
