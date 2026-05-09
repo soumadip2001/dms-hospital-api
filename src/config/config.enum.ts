@@ -4,6 +4,6 @@ export enum tokenType {
 }
 
 export enum tokenExpiration {
-    oneday = '1d',
-    sevenday = '7d'
+  oneday = '1d',
+  sevenday = '7d',
 }

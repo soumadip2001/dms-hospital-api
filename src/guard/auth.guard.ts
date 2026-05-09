@@ -30,7 +30,7 @@ export class AuthGuard implements CanActivate {
       if (isPublic) {
         return true;
       }
-      
+
       if (request.user.type !== tokenType.acc_token) {
         throw new UnauthorizedException('Invalid token type');
       }
@@ -40,7 +40,7 @@ export class AuthGuard implements CanActivate {
       );
       return true;
     } catch (err) {
-      Logger.error("error from auth guard --",err.stack);
+      Logger.error('error from auth guard --', err.stack);
       throw new UnauthorizedException('Invalid token');
     }
     // return true;

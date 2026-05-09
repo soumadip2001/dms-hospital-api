@@ -11,7 +11,6 @@ export class AuthMiddleware implements NestMiddleware {
   constructor(private readonly validate: Validate) {}
 
   async use(req: Request, res: Response, next: NextFunction) {
-    
     const authHeader = req.headers['authorization'];
     if (!authHeader) {
       throw new UnauthorizedException('Authorization header missing');

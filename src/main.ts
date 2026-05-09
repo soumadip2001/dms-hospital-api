@@ -7,7 +7,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AllExceptionsFilter } from './filters/global_catch.interceptor';
 import { LoggingInterceptor } from './interceptor/logging.interceptor';
 import { ResponseInterceptor } from './interceptor/response.interceptor';
-import session from 'express-session';
+// import session from 'express-session';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -29,14 +29,14 @@ async function bootstrap() {
   // Register response interceptor not using DI prefer to use in module for DI
   app.useGlobalInterceptors(new ResponseInterceptor());
 
-  app.use(
-    session({
-      secret: 'secret',
-      resave: false,
-      saveUninitialized: false,
-      cookie: { secure: false }, // true only in https
-    }),
-  );
+  // app.use(
+  //   session({
+  //     secret: 'secret',
+  //     resave: false,
+  //     saveUninitialized: false,
+  //     cookie: { secure: false }, // true only in https
+  //   }),
+  // );
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api-docs', app, document); // Access UI at http://localhost:3000/api-docs
@@ -77,9 +77,9 @@ async function bootstrap() {
   // );
   // app.enableCors();
   app.enableCors({
-  origin: 'http://localhost:5173',
-  credentials: true,
-});
+    origin: 'http://localhost:5173',
+    credentials: true,
+  });
   await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();

@@ -3,7 +3,7 @@ import { AuthDto } from './dto/create-auth.dto';
 import { UpdateAuthDto } from './dto/update-auth.dto';
 import { AuthRepository } from './auth.repository';
 import { JwtService } from '@nestjs/jwt';
-import bcrypt from 'bcrypt';
+import * as bcrypt from 'bcrypt';
 import { Validate } from '../validation/validate';
 import { tokenExpiration, tokenType } from '../config/config.enum';
 
@@ -13,47 +13,51 @@ export class AuthService {
     private authRepository: AuthRepository,
     private readonly validate: Validate,
   ) {}
-  async registerUser(authDto: AuthDto, req) {
+  async registerUser(authDto: AuthDto) {
     try {
       // Step 1 - check user exists by email or not
       const user = await this.authRepository.getuserInfo(authDto.email);
       // step - 2 user exists then throw error
-      if (!user)
-        throw new HttpException('User already Exists', HttpStatus.ALREADY_REPORTED);
-      // check password
-      // const isPasswordMatch = await bcrypt.compare(
-      //   user.password,
-      //   authDto.password,
-      // );
-      // if (!isPasswordMatch)
-      //   throw new HttpException('Invalid Credentials', HttpStatus.UNAUTHORIZED);
-
-      const payload = {
-        sub: user.id,
-        email: user.email,
-      };
+      if (user)
+        throw new HttpException(
+          'User already Exists',
+          HttpStatus.ALREADY_REPORTED,
+        );
+      // hash password
+      const hashSalt = 10;
+      const hashPassword = await bcrypt.hash(authDto.password, hashSalt);
+      // Insert into users table
+      const insertUser = await this.authRepository.insertIntoUsers(
+        authDto.email,
+        hashPassword,
+      );
+      // const payload = {
+      //   sub: insertUser?.id,
+      //   email: insertUser.email,
+      // };
       // 3. create jwt token - access token and refresh token
-      const acc_token = this.validate.generateToken(
-        payload,
-        tokenType.acc_token,
-        tokenExpiration.oneday,
-      );
-      const ref_token = this.validate.generateToken(
-        payload,
-        tokenType.ref_token,
-        tokenExpiration.sevenday,
-      );
-      const { password_hash, ...userwithoutpassword } = user;
-      // Step -4 store in server session
-      req.session.userId = user?.id;
+      // const acc_token = this.validate.generateToken(
+      //   payload,
+      //   tokenType.acc_token,
+      //   tokenExpiration.oneday,
+      // );
+      // const ref_token = this.validate.generateToken(
+      //   payload,
+      //   tokenType.ref_token,
+      //   tokenExpiration.sevenday,
+      // );
+      // const { password_hash, ...userwithoutpassword } = user;
+      // // Step -4 store in server session
+      // req.session.userId = user?.id;
 
-      return {
-        user: userwithoutpassword,
-        token: {
-          access_token: acc_token,
-          refresh_token: ref_token,
-        },
-      };
+      // return {
+      //   user: userwithoutpassword,
+      //   token: {
+      //     access_token: acc_token,
+      //     refresh_token: ref_token,
+      //   },
+      // };
+      return insertUser;
     } catch (e) {
       Logger.error('Error from loginInfo');
       throw e;
@@ -109,8 +113,8 @@ export class AuthService {
     }
   }
 
-  findAll(token:string) {
-    console.log("tokennnn ");
+  findAll(token: string) {
+    console.log('tokennnn ');
     return token;
   }
 

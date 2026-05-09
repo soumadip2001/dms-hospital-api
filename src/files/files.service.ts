@@ -13,7 +13,10 @@ import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { randomUUID } from 'crypto';
 import { CreateFile } from './interface/file.interface';
 import { FilesRepository } from './files.repository';
-import { mapCreateFileDtoToEntity, mapFileEntityToResponse } from './mapper/file.mapper';
+import {
+  mapCreateFileDtoToEntity,
+  mapFileEntityToResponse,
+} from './mapper/file.mapper';
 
 @Injectable()
 export class FilesService {
@@ -123,10 +126,13 @@ export class FilesService {
   async createDocument(body: CreateFile, user: any) {
     try {
       const mappedfile = mapCreateFileDtoToEntity(body);
-      const documentInfo = await this.filesRepo.insertFileInfo({...mappedfile, user_id: user?.id});
+      const documentInfo = await this.filesRepo.insertFileInfo({
+        ...mappedfile,
+        user_id: user?.id,
+      });
       return documentInfo;
     } catch (err: any) {
-      Logger.error("error from createDocument --",err.stack);
+      Logger.error('error from createDocument --', err.stack);
       throw err;
     }
   }

@@ -7,7 +7,8 @@ import { Repository } from 'typeorm';
 export class FilesRepository {
   constructor(
     @InjectRepository(File)
-    private fileRepository: Repository<File>) {}
+    private fileRepository: Repository<File>,
+  ) {}
   insertFileInfo(fileInfo: any) {
     try {
       const resp = this.fileRepository.create(fileInfo);

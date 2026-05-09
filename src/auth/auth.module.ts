@@ -4,7 +4,7 @@ import { AuthController } from './auth.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './entities/user.entity';
 import { AuthRepository } from './auth.repository';
-import { Validate } from 'src/validation/validate';
+import { Validate } from '../validation/validate';
 
 @Global()
 @Module({

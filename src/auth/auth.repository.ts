@@ -9,11 +9,16 @@ export class AuthRepository {
     @InjectRepository(User)
     private userRepository: Repository<User>,
   ) {}
-  async insertIntoUsers(email: string, phone:string, password:string, isactive:boolean) {
+  async insertIntoUsers(
+    email: string,
+    password: string,
+    phone: string = '',
+    isactive: boolean = true,
+  ) {
     try {
       const insertUser = await this.userRepository.insert({
         email,
-        phone,
+        phone: phone,
         password_hash: password,
         is_active: isactive,
       });

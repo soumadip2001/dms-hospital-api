@@ -2,8 +2,8 @@
  * Maps CreateFileDto (API layer) to File Entity (DB layer)
  */
 
-import { CreateFileDto } from "../dto/create-file.dto";
-import { File } from "../entities/file.entity";
+import { CreateFileDto } from '../dto/create-file.dto';
+import { File } from '../entities/file.entity';
 
 export function mapCreateFileDtoToEntity(dto: CreateFileDto): Partial<File> {
   return {
