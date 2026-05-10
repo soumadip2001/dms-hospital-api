@@ -6,7 +6,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { AuthRepository } from '../auth/auth.repository';
+import { AuthRepository } from '../modules/auth/auth.repository';
 import { tokenType } from '../config/config.enum';
 import { IS_PUBLIC_KEY } from '../decorator/ispublic.decorator';
 

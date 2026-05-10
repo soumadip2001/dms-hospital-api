@@ -9,8 +9,8 @@ export enum tokenExpiration {
 }
 
 export enum userRoles {
-  lab ='lab',
+  lab = 'lab',
   clinic = 'clinic',
   hospital = 'hospital',
-  patient = 'patient'
-};
+  patient = 'patient',
+}

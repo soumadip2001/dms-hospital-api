@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
 import { UserRoles } from './entities/user_roles.entity';
-import { userRoles } from '../config/config.enum';
+import { userRoles } from '../../config/config.enum';
 
 @Injectable()
 export class AuthRepository {

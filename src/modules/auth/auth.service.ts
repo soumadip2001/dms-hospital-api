@@ -4,8 +4,12 @@ import { UpdateAuthDto } from './dto/update-auth.dto';
 import { AuthRepository } from './auth.repository';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
-import { Validate } from '../validation/validate';
-import { tokenExpiration, tokenType, userRoles } from '../config/config.enum';
+import { Validate } from '../../validation/validate';
+import {
+  tokenExpiration,
+  tokenType,
+  userRoles,
+} from '../../config/config.enum';
 import { authRegister } from './interface/auth.interface';
 import { AuthMapper } from './mapper/auth.mapper';
 
@@ -14,7 +18,7 @@ export class AuthService {
   constructor(
     private authRepository: AuthRepository,
     private readonly validate: Validate,
-    private readonly authMapper: AuthMapper
+    private readonly authMapper: AuthMapper,
   ) {}
   async registerUser(authDto: authRegister) {
     try {
@@ -84,7 +88,7 @@ export class AuthService {
       // check password
       const isPasswordMatch = await bcrypt.compare(
         authDto.password,
-          user.password_hash,
+        user.password_hash,
       );
       if (!isPasswordMatch)
         throw new HttpException('Invalid Credentials', HttpStatus.UNAUTHORIZED);

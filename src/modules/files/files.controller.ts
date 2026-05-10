@@ -12,9 +12,9 @@ import {
 import { FilesService } from './files.service';
 import { CreateFileDto, GetFileDto } from './dto/create-file.dto';
 import { UpdateFileDto } from './dto/update-file.dto';
-import { AuthGuard } from '../guard/auth.guard';
+import { AuthGuard } from '../../guard/auth.guard';
 import { ApiBearerAuth } from '@nestjs/swagger';
-import { CurrentUser } from '../decorator/user.decorator';
+import { CurrentUser } from '../../decorator/user.decorator';
 import { mapFileEntityToResponse } from './mapper/file.mapper';
 
 @ApiBearerAuth()

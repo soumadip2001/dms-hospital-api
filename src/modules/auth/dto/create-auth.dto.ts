@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { userRoles } from '../../config/config.enum';
+import { userRoles } from '../../../config/config.enum';
 
 export class AuthDto {
   @ApiProperty({
