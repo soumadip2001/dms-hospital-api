@@ -5,15 +5,18 @@ import { AuthRepository } from './auth.repository';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { Validate } from '../validation/validate';
-import { tokenExpiration, tokenType } from '../config/config.enum';
+import { tokenExpiration, tokenType, userRoles } from '../config/config.enum';
+import { authRegister } from './interface/auth.interface';
+import { AuthMapper } from './mapper/auth.mapper';
 
 @Injectable()
 export class AuthService {
   constructor(
     private authRepository: AuthRepository,
     private readonly validate: Validate,
+    private readonly authMapper: AuthMapper
   ) {}
-  async registerUser(authDto: AuthDto) {
+  async registerUser(authDto: authRegister) {
     try {
       // Step 1 - check user exists by email or not
       const user = await this.authRepository.getuserInfo(authDto.email);
@@ -31,40 +34,45 @@ export class AuthService {
         authDto.email,
         hashPassword,
       );
-      // const payload = {
-      //   sub: insertUser?.id,
-      //   email: insertUser.email,
-      // };
+      const userRole = await this.authRepository.insertIntoUsersrole(
+        insertUser?.id,
+        authDto.role,
+      );
+      const payload = {
+        sub: insertUser?.id,
+        email: insertUser?.email,
+      };
       // 3. create jwt token - access token and refresh token
-      // const acc_token = this.validate.generateToken(
-      //   payload,
-      //   tokenType.acc_token,
-      //   tokenExpiration.oneday,
-      // );
-      // const ref_token = this.validate.generateToken(
-      //   payload,
-      //   tokenType.ref_token,
-      //   tokenExpiration.sevenday,
-      // );
+      const acc_token = this.validate.generateToken(
+        payload,
+        tokenType.acc_token,
+        tokenExpiration.oneday,
+      );
+      const ref_token = this.validate.generateToken(
+        payload,
+        tokenType.ref_token,
+        tokenExpiration.sevenday,
+      );
       // const { password_hash, ...userwithoutpassword } = user;
       // // Step -4 store in server session
       // req.session.userId = user?.id;
 
-      // return {
-      //   user: userwithoutpassword,
-      //   token: {
-      //     access_token: acc_token,
-      //     refresh_token: ref_token,
-      //   },
-      // };
-      return insertUser;
+      const respData = {
+        user: { ...insertUser, email: authDto.email },
+        role: userRole,
+        token: {
+          access_token: acc_token,
+          refresh_token: ref_token,
+        },
+      };
+      return this.authMapper.toRegisterLoginResponse(respData);
     } catch (e) {
       Logger.error('Error from loginInfo');
       throw e;
     }
   }
 
-  async loginInfo(authDto: AuthDto, req) {
+  async loginInfo(authDto: AuthDto) {
     try {
       // Step 1 - check user exists by email or not
       const user = await this.authRepository.getuserInfo(authDto.email);
@@ -74,12 +82,12 @@ export class AuthService {
       if (user && !user?.is_active)
         throw new HttpException('User is not  Active', HttpStatus.FORBIDDEN);
       // check password
-      // const isPasswordMatch = await bcrypt.compare(
-      //   user.password,
-      //   authDto.password,
-      // );
-      // if (!isPasswordMatch)
-      //   throw new HttpException('Invalid Credentials', HttpStatus.UNAUTHORIZED);
+      const isPasswordMatch = await bcrypt.compare(
+        authDto.password,
+          user.password_hash,
+      );
+      if (!isPasswordMatch)
+        throw new HttpException('Invalid Credentials', HttpStatus.UNAUTHORIZED);
 
       const payload = {
         sub: user.id,
@@ -96,17 +104,20 @@ export class AuthService {
         tokenType.ref_token,
         tokenExpiration.sevenday,
       );
+      const userRole = await this.authRepository.getuserRoleInfo(user.id);
       const { password_hash, ...userwithoutpassword } = user;
       // Step -4 store in server session
-      req.session.userId = user?.id;
+      // req.session.userId = user?.id;
 
-      return {
+      const loginResp = {
         user: userwithoutpassword,
+        role: userRole,
         token: {
           access_token: acc_token,
           refresh_token: ref_token,
         },
       };
+      return this.authMapper.toRegisterLoginResponse(loginResp);
     } catch (e) {
       Logger.error('Error from loginInfo');
       throw e;

@@ -11,7 +11,7 @@ import {
   HttpCode,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { AuthDto } from './dto/create-auth.dto';
+import { AuthDto, AuthRegisterDto } from './dto/create-auth.dto';
 import { UpdateAuthDto } from './dto/update-auth.dto';
 import { IsPublic } from '../decorator/ispublic.decorator';
 
@@ -22,14 +22,14 @@ export class AuthController {
   @IsPublic()
   @Post('register')
   @HttpCode(200)
-  create(@Body() authDto: AuthDto) {
+  create(@Body() authDto: AuthRegisterDto) {
     return this.authService.registerUser(authDto);
   }
 
   @IsPublic()
   @Post('login')
-  login(@Body() authDto: AuthDto, @Request() req: any) {
-    return this.authService.loginInfo(authDto, req);
+  login(@Body() authDto: AuthDto) {
+    return this.authService.loginInfo(authDto);
   }
 
   @IsPublic()

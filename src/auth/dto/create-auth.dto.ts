@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { userRoles } from '../../config/config.enum';
 
 export class AuthDto {
   @ApiProperty({
@@ -15,4 +16,13 @@ export class AuthDto {
     example: 'password',
   })
   password: string;
+}
+
+export class AuthRegisterDto extends AuthDto {
+  @ApiProperty({
+    description: '',
+    enum: userRoles,
+    required: false,
+  })
+  role?: string = userRoles.patient;
 }

@@ -7,3 +7,10 @@ export enum tokenExpiration {
   oneday = '1d',
   sevenday = '7d',
 }
+
+export enum userRoles {
+  lab ='lab',
+  clinic = 'clinic',
+  hospital = 'hospital',
+  patient = 'patient'
+};
