@@ -7,10 +7,12 @@ import { AuthRepository } from './auth.repository';
 import { Validate } from '../../validation/validate';
 import { UserRoles } from './entities/user_roles.entity';
 import { AuthMapper } from './mapper/auth.mapper';
+import { Organization } from '../organization/entities/organization.entity';
+import { OrganizationModule } from '../organization/organization.module';
 
 @Global()
 @Module({
-  imports: [TypeOrmModule.forFeature([User, UserRoles])],
+  imports: [TypeOrmModule.forFeature([User, UserRoles, Organization]), OrganizationModule],
   controllers: [AuthController],
   providers: [AuthService, AuthRepository, Validate, AuthMapper],
   exports: [AuthRepository],

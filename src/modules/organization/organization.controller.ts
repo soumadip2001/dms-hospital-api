@@ -6,11 +6,18 @@ import {
   Patch,
   Param,
   Delete,
+  UseGuards,
+  Query,
 } from '@nestjs/common';
 import { OrganizationService } from './organization.service';
 import { CreateOrganizationDto } from './dto/create-organization.dto';
 import { UpdateOrganizationDto } from './dto/update-organization.dto';
+import { AuthGuard } from '../../guard/auth.guard';
+import { ApiBearerAuth } from '@nestjs/swagger';
+import { OrgTypeEnum } from '../../config/config.enum';
 
+@ApiBearerAuth()
+@UseGuards(AuthGuard)
 @Controller('organization')
 export class OrganizationController {
   constructor(private readonly organizationService: OrganizationService) {}
@@ -20,11 +27,11 @@ export class OrganizationController {
     return this.organizationService.create(createOrganizationDto);
   }
 
-  @Get()
-  findAll() {
-    return this.organizationService.findAll();
+  // Get all organization info
+  @Get('type')
+  findAllByOrganizationType(@Query('type') type: OrgTypeEnum) {
+    return this.organizationService.findAllOrganizationByType(type);
   }
-
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.organizationService.findOne(+id);

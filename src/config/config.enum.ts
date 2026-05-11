@@ -14,3 +14,9 @@ export enum userRoles {
   hospital = 'hospital',
   patient = 'patient',
 }
+
+export enum OrgTypeEnum {
+  LAB = 'lab',
+  CLINIC = 'clinic',
+  HOSPITAL = 'hospital',
+}

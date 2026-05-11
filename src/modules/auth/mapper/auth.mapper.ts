@@ -13,6 +13,7 @@ export class AuthMapper {
       userrole: [
         { id: data.role.id, role: data.role.role, orgid: data.role.org_id },
       ],
+      ...(data.organization ? { organization: data.organization } : {}),
 
       token: {
         accesstoken: data.token.access_token,

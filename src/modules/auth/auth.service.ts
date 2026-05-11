@@ -12,6 +12,7 @@ import {
 } from '../../config/config.enum';
 import { authRegister } from './interface/auth.interface';
 import { AuthMapper } from './mapper/auth.mapper';
+import { OrganizationRepository } from '../organization/organization.repository';
 
 @Injectable()
 export class AuthService {
@@ -19,6 +20,7 @@ export class AuthService {
     private authRepository: AuthRepository,
     private readonly validate: Validate,
     private readonly authMapper: AuthMapper,
+    private readonly orgRepository: OrganizationRepository,
   ) {}
   async registerUser(authDto: authRegister) {
     try {
@@ -77,6 +79,7 @@ export class AuthService {
   }
 
   async loginInfo(authDto: AuthDto) {
+    let organizationInfo: any;
     try {
       // Step 1 - check user exists by email or not
       const user = await this.authRepository.getuserInfo(authDto.email);
@@ -109,6 +112,9 @@ export class AuthService {
         tokenExpiration.sevenday,
       );
       const userRole = await this.authRepository.getuserRoleInfo(user.id);
+      if (userRole?.role != userRoles.patient && userRole?.org_id) {
+        organizationInfo = await this.orgRepository.getOrganizationInfo(userRole.org_id);
+      }
       const { password_hash, ...userwithoutpassword } = user;
       // Step -4 store in server session
       // req.session.userId = user?.id;
@@ -116,6 +122,7 @@ export class AuthService {
       const loginResp = {
         user: userwithoutpassword,
         role: userRole,
+        ...(organizationInfo ? { organization: organizationInfo } : {}),
         token: {
           access_token: acc_token,
           refresh_token: ref_token,

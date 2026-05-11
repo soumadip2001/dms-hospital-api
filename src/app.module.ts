@@ -72,6 +72,6 @@ export class AppModule implements NestModule {
     consumer
       .apply(AuthMiddleware)
       // .exclude('auth')
-      .forRoutes('document');
+      .forRoutes('document','organization');
   }
 }
