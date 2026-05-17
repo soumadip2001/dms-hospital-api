@@ -14,6 +14,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { Validate } from './validation/validate';
 import { AuthMiddleware } from './middleware/auth.middleware';
 import { AuthGuard } from './guard/auth.guard';
+import { AppointmentModule } from './modules/appointment/appointment.module';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { AuthGuard } from './guard/auth.guard';
 
     AuthModule,
     FilesModule,
+    AppointmentModule,
 
     JwtModule.registerAsync({
       global: true,
@@ -72,6 +74,6 @@ export class AppModule implements NestModule {
     consumer
       .apply(AuthMiddleware)
       // .exclude('auth')
-      .forRoutes('document','organization');
+      .forRoutes('document','organization', 'appointment');
   }
 }

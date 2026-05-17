@@ -21,13 +21,13 @@ export class AuthController {
 
   @IsPublic()
   @Post('register')
-  @HttpCode(200)
   create(@Body() authDto: AuthRegisterDto) {
     return this.authService.registerUser(authDto);
   }
 
   @IsPublic()
   @Post('login')
+  @HttpCode(200)
   login(@Body() authDto: AuthDto) {
     return this.authService.loginInfo(authDto);
   }

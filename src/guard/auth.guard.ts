@@ -39,7 +39,7 @@ export class AuthGuard implements CanActivate {
         request?.user?.payload?.sub,
       );
       return true;
-    } catch (err) {
+    } catch (err: any) {
       Logger.error('error from auth guard --', err.stack);
       throw new UnauthorizedException('Invalid token');
     }

@@ -8,14 +8,14 @@ export class AuthDto {
     example: 'test@yopmail.com',
     required: true,
   })
-  email: string;
+  email!: string;
 
   @ApiProperty({
     description: 'Security code',
     type: String,
     example: 'password',
   })
-  password: string;
+  password!: string;
 }
 
 export class AuthRegisterDto extends AuthDto {

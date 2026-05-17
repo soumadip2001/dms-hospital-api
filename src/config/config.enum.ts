@@ -20,3 +20,26 @@ export enum OrgTypeEnum {
   CLINIC = 'clinic',
   HOSPITAL = 'hospital',
 }
+
+export enum AppointmentTypeEnum {
+  // ONLINE = 'online',
+  // OFFLINE = 'offline',
+  // LAB = 'lab',
+  CONSULTATION = 'consultation',
+  DIAGNOSTIC = 'diagnostic',
+  FOLLOUP = 'follow_up',
+}
+
+export enum AppointmentStatusEnum {
+  PENDING = 'pending',
+  CONFIRMED = 'confirmed',
+  COMPLETED = 'completed',
+  CANCELLED = 'cancelled',
+}
+
+export enum PaymentStatusEnum {
+  PENDING = 'pending',
+  PAID = 'paid',
+  FAILED = 'failed',
+  REFUNDED = 'refunded',
+}

@@ -4,9 +4,7 @@ export const CurrentUser = createParamDecorator(
   (_data: unknown, ctx: ExecutionContext) => {
     const request = ctx.switchToHttp().getRequest();
     const userInfo = request.userInfo;
-
     if (!userInfo) return null;
-
     return request.userInfo;
   },
 );
